@@ -1,0 +1,18 @@
+% Colouring puzzel: rules repeat pattern of length 4, a no cyclic pattern
+% of that length can exist.
+
+
+name(recreational).
+:- dynamic r/1,g/1,b/1,s/2.
+
+% domain non-empty
+dom(a).
+
+_ axiom not_rg(X)    : (r(X),g(X) => fAlse).
+_ axiom not_rb(X)    : (r(X),b(X) => fAlse).
+_ axiom not_bg(X)    : (b(X),g(X) => fAlse).
+_ axiom r_2_g(X,Y,Z) : (r(X),s(X,Y),s(Y,Z) => g(Z)).
+_ axiom g_1_b(X,Y)   : (g(X),s(X,Y) => b(Y)).
+_ axiom b_1_r(X,Y)   : (b(X),s(X,Y) => r(Y)).
+_ axiom r_or_g(X)    : (dom(X) => r(X) ; g(X) ; b(X)).
+_ axiom serial(X)    : (dom(X) => dom(Y),s(X,Y)).
