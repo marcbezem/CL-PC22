@@ -1,0 +1,180 @@
+% Proof scripts (tactic language of tacticsCL.tex) for hdn.in,
+% recreational.in and recreational2.in, with goAl in place of fAlse/goal.
+% Format: "=== problem", "axioms: ...", then "--- script [uses lemma ...]".
+% A lemma "no_p" is the theorem  dom(A) & p(A) => goAl, used as an axiom
+% p(X) => goAl by later scripts. Check with: python3 check_scripts.py
+
+=== hdn
+axioms: not_rg r_2_g g_1_r r_or_g serial
+--- no_r
+00. assume [A] : (dom(A) & r(A))
+01. goal (goAl)
+1. construct [B] : (dom(B) & s(A,B))
+2. infer (r(B) | g(B))
+
+   3. case (r(B))
+   4. construct [C] : (dom(C) & s(B,C))
+   5. infer (g(C))
+   6. construct [D] : (dom(D) & s(C,D))
+   7. infer (g(D))
+   8. infer (r(D))
+   9. infer (goAl)
+   10. lookup goal
+
+   11. case (g(B))
+   12. construct [C] : (dom(C) & s(B,C))
+   13. infer (g(C))
+   14. infer (r(C))
+   15. infer (goAl)
+   16. lookup goal
+--- main uses no_r
+00. assume [A] : (dom(A))
+01. goal (goAl)
+1. infer (r(A) | g(A))
+
+   2. case (r(A))
+   3. infer (goAl)
+   4. lookup goal
+
+   5. case (g(A))
+   6. construct [B] : (dom(B) & s(A,B))
+   7. infer (r(B))
+   8. infer (goAl)
+   9. lookup goal
+
+=== recreational
+axioms: not_rg not_rb not_bg r_2_g g_1_b b_1_r r_or_g3 serial
+--- no_r
+00. assume [A] : (dom(A) & r(A))
+01. goal (goAl)
+1. construct [B] : (dom(B) & s(A,B))
+2. construct [C] : (dom(C) & s(B,C))
+3. infer (g(C))
+4. infer (r(B) | g(B) | b(B))
+
+   5. case (r(B))
+   6. construct [D] : (dom(D) & s(C,D))
+   7. infer (g(D))
+   8. infer (b(D))
+   9. infer (goAl)
+   10. lookup goal
+
+   11. case (g(B))
+   12. infer (b(C))
+   13. infer (goAl)
+   14. lookup goal
+
+   15. case (b(B))
+   16. infer (r(C))
+   17. infer (goAl)
+   18. lookup goal
+--- main uses no_r
+00. assume [A] : (dom(A))
+01. goal (goAl)
+1. infer (r(A) | g(A) | b(A))
+
+   2. case (r(A))
+   3. infer (goAl)
+   4. lookup goal
+
+   5. case (g(A))
+   6. construct [B] : (dom(B) & s(A,B))
+   7. infer (b(B))
+   8. construct [C] : (dom(C) & s(B,C))
+   9. infer (r(C))
+   10. infer (goAl)
+   11. lookup goal
+
+   12. case (b(A))
+   13. construct [B] : (dom(B) & s(A,B))
+   14. infer (r(B))
+   15. infer (goAl)
+   16. lookup goal
+
+=== recreational2
+axioms: not_rg not_rb not_bg r_1_r r_1_bg g_2_br b_1_gr r_or_g3 serial
+--- no_r
+00. assume [A] : (dom(A) & r(A))
+01. goal (goAl)
+1. construct [B] : (dom(B) & s(A,B))
+2. infer (r(B))
+3. infer (b(B) | g(B))
+
+   4. case (b(B))
+   5. infer (goAl)
+   6. lookup goal
+
+   7. case (g(B))
+   8. infer (goAl)
+   9. lookup goal
+--- no_g uses no_r
+00. assume [A] : (dom(A) & g(A))
+01. goal (goAl)
+1. construct [B] : (dom(B) & s(A,B))
+2. construct [C] : (dom(C) & s(B,C))
+3. infer (b(C) | r(C))
+
+   4. case (r(C))
+   5. infer (goAl)
+   6. lookup goal
+
+   7. case (b(C))
+   8. infer (r(B) | g(B) | b(B))
+
+      9. case (r(B))
+      10. infer (goAl)
+      11. lookup goal
+
+      12. case (g(B))
+      13. construct [D] : (dom(D) & s(C,D))
+      14. infer (g(D) | r(D))
+
+         15. case (g(D))
+         16. infer (b(D) | r(D))
+
+            17. case (b(D))
+            18. infer (goAl)
+            19. lookup goal
+
+            20. case (r(D))
+            21. infer (goAl)
+            22. lookup goal
+
+         23. case (r(D))
+         24. infer (goAl)
+         25. lookup goal
+
+      26. case (b(B))
+      27. infer (g(C) | r(C))
+
+         28. case (g(C))
+         29. infer (goAl)
+         30. lookup goal
+
+         31. case (r(C))
+         32. infer (goAl)
+         33. lookup goal
+--- main uses no_r no_g
+00. assume [A] : (dom(A))
+01. goal (goAl)
+1. infer (r(A) | g(A) | b(A))
+
+   2. case (r(A))
+   3. infer (goAl)
+   4. lookup goal
+
+   5. case (g(A))
+   6. infer (goAl)
+   7. lookup goal
+
+   8. case (b(A))
+   9. construct [B] : (dom(B) & s(A,B))
+   10. infer (g(B) | r(B))
+
+      11. case (g(B))
+      12. infer (goAl)
+      13. lookup goal
+
+      14. case (r(B))
+      15. infer (goAl)
+      16. lookup goal

@@ -3,14 +3,17 @@
 
 
 name(recreational).
-:- dynamic r/1,g/1,b/1,s/2.
+:- dynamic r/1,g/1,b/1,s/2,goAl/0.
 
 % domain non-empty
 dom(a).
 
-_ axiom not_rg(X)    : (r(X),g(X) => fAlse).
-_ axiom not_rb(X)    : (r(X),b(X) => fAlse).
-_ axiom not_bg(X)    : (b(X),g(X) => fAlse).
+% goAl is the conjecture; cl.pl closes branches on its built-in atom goal
+% (listed first because cl.pl tries axioms in order)
+_ axiom goAl_goal    : (goAl => goal).
+_ axiom not_rg(X)    : (r(X),g(X) => goAl).
+_ axiom not_rb(X)    : (r(X),b(X) => goAl).
+_ axiom not_bg(X)    : (b(X),g(X) => goAl).
 _ axiom r_2_g(X,Y,Z) : (r(X),s(X,Y),s(Y,Z) => g(Z)).
 _ axiom g_1_b(X,Y)   : (g(X),s(X,Y) => b(Y)).
 _ axiom b_1_r(X,Y)   : (b(X),s(X,Y) => r(Y)).

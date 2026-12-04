@@ -1,11 +1,14 @@
 % Puzzle by Hans de Nivelle
 name(hdn).
-:- dynamic g/1,r/1,s/2.
+:- dynamic g/1,r/1,s/2,goAl/0.
 
 % domain non-empty
 dom(a).
 
-_ axiom not_rg(X)    : (r(X),g(X) => fAlse).
+% goAl is the conjecture; cl.pl closes branches on its built-in atom goal
+% (listed first because cl.pl tries axioms in order)
+_ axiom goAl_goal    : (goAl => goal).
+_ axiom not_rg(X)    : (r(X),g(X) => goAl).
 _ axiom r_2_g(X,Y,Z) : (r(X),s(X,Y),s(Y,Z) => g(Z)).
 _ axiom g_1_r(X,Y)   : (g(X),s(X,Y) => r(Y)).
 _ axiom r_or_g(X)    : (dom(X) => r(X) ; g(X)).
