@@ -1,0 +1,19 @@
+% Colouring puzzle, variation in which every axiom is needed:
+% r is impossible (needs not_rg and not_rb), and then g/b alternation
+% clashes (needs not_bg).
+
+name(recreational2).
+:- dynamic r/1,g/1,b/1,s/2.
+
+% domain non-empty
+dom(a).
+
+_ axiom not_rg(X)    : (r(X),g(X) => fAlse).
+_ axiom not_rb(X)    : (r(X),b(X) => fAlse).
+_ axiom not_bg(X)    : (b(X),g(X) => fAlse).
+_ axiom r_1_r(X,Y)   : (r(X),s(X,Y) => r(Y)).
+_ axiom r_1_bg(X,Y)  : (r(X),s(X,Y) => b(Y) ; g(Y)).
+_ axiom g_2_br(X,Y,Z): (g(X),s(X,Y),s(Y,Z) => b(Z) ; r(Z)).
+_ axiom b_1_gr(X,Y)  : (b(X),s(X,Y) => g(Y) ; r(Y)).
+_ axiom r_or_g(X)    : (dom(X) => r(X) ; g(X) ; b(X)).
+_ axiom serial(X)    : (dom(X) => dom(Y),s(X,Y)).
